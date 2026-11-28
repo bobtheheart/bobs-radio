@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw the Bob's Radio app icons (no extra libraries needed).
 
-A big amber circle with a dark play triangle on a navy background —
+A big yellow circle with a black play triangle on a black background —
 the same shape as the main Play button, so it's easy to recognise.
 
 Usage: python3 scripts/make_icons.py
@@ -11,8 +11,8 @@ import zlib
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "web" / "icons"
-NAVY = (11, 16, 32)
-AMBER = (255, 200, 61)
+BLACK = (0, 0, 0)
+YELLOW = (255, 214, 10)
 SS = 3  # supersampling for smooth edges
 
 
@@ -30,10 +30,10 @@ def colour_at(u, v):
     """u, v in 0..1. Returns an RGB tuple."""
     dx, dy = u - 0.5, v - 0.5
     if dx * dx + dy * dy > 0.36 ** 2:
-        return NAVY
+        return BLACK
     if inside_triangle(u, v, (0.40, 0.31), (0.68, 0.5), (0.40, 0.69)):
-        return NAVY
-    return AMBER
+        return BLACK
+    return YELLOW
 
 
 def render(size):
@@ -65,9 +65,9 @@ def write_png(path, size):
 
 
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#0b1020"/>
-  <circle cx="50" cy="50" r="36" fill="#ffc83d"/>
-  <path d="M40 31 L68 50 L40 69 Z" fill="#0b1020"/>
+  <rect width="100" height="100" fill="#000000"/>
+  <circle cx="50" cy="50" r="36" fill="#ffd60a"/>
+  <path d="M40 31 L68 50 L40 69 Z" fill="#000000"/>
 </svg>
 """
 

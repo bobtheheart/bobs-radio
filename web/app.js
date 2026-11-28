@@ -255,19 +255,26 @@ const SIZES = [
   ["larger", "Larger"],
   ["largest", "Largest"],
 ];
-let sizeIndex = Math.max(0, SIZES.findIndex(([k]) => k === store.get("size", "large")));
+let sizeIndex = Math.max(0, SIZES.findIndex(([k]) => k === store.get("size", "larger")));
 
 function applySize() {
   document.documentElement.dataset.size = SIZES[sizeIndex][0];
   els.textSize.textContent = `Text size: ${SIZES[sizeIndex][1]}`;
 }
 
-let theme = store.get("theme", "dark") === "light" ? "light" : "dark";
+// [stored name, button label, browser bar color]
+const THEMES = [
+  ["dark", "Yellow on black", "#000000"],
+  ["cream", "Black on cream", "#fffbea"],
+];
+// Older versions stored "light"; treat it as the cream theme.
+let themeIndex = ["cream", "light"].includes(store.get("theme", "dark")) ? 1 : 0;
 
 function applyTheme() {
-  document.documentElement.dataset.theme = theme;
-  els.theme.textContent = `Colors: ${theme === "dark" ? "Dark" : "Light"}`;
-  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b1020" : "#fffdf6";
+  const [key, label, barColor] = THEMES[themeIndex];
+  document.documentElement.dataset.theme = key;
+  els.theme.textContent = `Colors: ${label}`;
+  document.querySelector('meta[name="theme-color"]').content = barColor;
 }
 
 // ---------- Drawing the screen ----------
@@ -366,8 +373,8 @@ els.textSize.addEventListener("click", () => {
   applySize();
 });
 els.theme.addEventListener("click", () => {
-  theme = theme === "dark" ? "light" : "dark";
-  store.set("theme", theme);
+  themeIndex = (themeIndex + 1) % THEMES.length;
+  store.set("theme", THEMES[themeIndex][0]);
   applyTheme();
 });
 

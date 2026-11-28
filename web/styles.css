@@ -1,32 +1,44 @@
-/* Bob's Radio — large, high-contrast, low-clutter. */
+/* Bob's Radio — built for glaucoma / low vision:
+   maximum contrast, no grey text, low glare, everything in one centered column. */
 
 :root {
-  --bg: #0b1020;
-  --surface: #182038;
-  --surface-2: #232d4d;
-  --text: #ffffff;
-  --muted: #d6dcef;
-  --accent: #ffc83d;      /* amber: 12.9:1 against --bg */
-  --accent-text: #0b1020;
-  --focus: #7fd4ff;
-  --current: #ffc83d;
-  --danger: #ff8a80;
+  /* Default: yellow on black. Dark screen = less glare; yellow is the brightest hue. */
+  --bg: #000000;
+  --text: #ffffff;               /* 21:1 on black */
+  --status: #ffd60a;
+  --play-bg: #ffd60a;            /* 15:1 against black text */
+  --play-text: #000000;
+  --button-bg: #d9b500;          /* a step dimmer than Play so Play stays the obvious one; 10.6:1 */
+  --button-text: #000000;
+  --card-bg: #000000;
+  --card-border: #ffd60a;
+  --card-text: #ffffff;
+  --current-bg: #ffd60a;         /* the station that's on is "lit up" */
+  --current-text: #000000;
+  --focus: #00e5ff;
+  --danger: #ff9e80;
   --radius: 22px;
+  --border: 4px;
   font-size: 22px;
   color-scheme: dark;
 }
 
-:root[data-theme="light"] {
-  --bg: #fffdf6;
-  --surface: #f1ede0;
-  --surface-2: #e4dec9;
-  --text: #0b1020;
-  --muted: #2b3350;
-  --accent: #1d3fa6;      /* deep blue: 8.6:1 against --bg */
-  --accent-text: #ffffff;
-  --focus: #b3001b;
-  --current: #1d3fa6;
-  --danger: #a00000;
+/* Alternative: black on soft cream (not pure white, to limit glare). */
+:root[data-theme="cream"] {
+  --bg: #fffbea;
+  --text: #000000;               /* 20:1 on cream */
+  --status: #000000;
+  --play-bg: #000000;
+  --play-text: #fffbea;
+  --button-bg: #262626;
+  --button-text: #fffbea;
+  --card-bg: #fffbea;
+  --card-border: #000000;
+  --card-text: #000000;
+  --current-bg: #000000;
+  --current-text: #fffbea;
+  --focus: #0047c2;
+  --danger: #9e0000;
   color-scheme: light;
 }
 
@@ -40,7 +52,9 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 600;
   line-height: 1.35;
+  letter-spacing: 0.01em;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -48,8 +62,9 @@ body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
+/* One narrow centered column, so nothing important sits out at the edges. */
 .app {
-  max-width: 900px;
+  max-width: 640px;
   margin: 0 auto;
   padding: 1.2rem 16px 3rem;
 }
@@ -61,17 +76,17 @@ body {
 .label {
   margin: 0;
   font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--status);
   min-height: 1.4em;
 }
 .label.error { color: var(--danger); text-transform: none; letter-spacing: 0; }
 
 h1 {
   margin: 0.2rem 0 0.3rem;
-  font-size: 2.4rem;
+  font-size: 2.3rem;
   line-height: 1.1;
   font-weight: 800;
   overflow-wrap: anywhere;
@@ -79,13 +94,15 @@ h1 {
 
 .piece {
   margin: 0.3rem 0 0;
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.2rem;
+  font-weight: 700;
   min-height: 1.3em;
 }
 .piece:empty { display: none; }
 
-.tagline { margin: 0.3rem 0 0; font-size: 1rem; color: var(--muted); }
+.tagline { margin: 0.3rem 0 0; font-size: 1rem; font-weight: 600; }
+/* When the piece's name is showing, skip the tagline so the buttons sit higher. */
+.piece:not(:empty) + .tagline { display: none; }
 
 /* ---------- Buttons ---------- */
 
@@ -98,7 +115,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 5px solid var(--focus);
+  outline: 6px solid var(--focus);
   outline-offset: 4px;
 }
 
@@ -109,13 +126,12 @@ button:focus-visible {
   aspect-ratio: 1;
   border-radius: 50%;
   border: none;
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--play-bg);
+  color: var(--play-text);
   display: grid;
   place-items: center;
   align-content: center;
   gap: 0.2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   transition: transform 0.08s ease;
 }
 .play:active { transform: scale(0.96); }
@@ -127,36 +143,46 @@ button:focus-visible {
 
 .play-text { font-size: 1.4rem; font-weight: 800; }
 
+/* Buttons always stack, so they're always in the same place. */
 .row {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: 0.8rem;
+  grid-template-columns: 1fr;
+  gap: 1rem;
 }
 .row:not(:has(> :not([hidden]))) { display: none; }
 
 .big {
-  min-height: 4.2rem;
+  min-height: 4.4rem;
   padding: 0.6rem 1rem;
   border-radius: var(--radius);
-  border: 3px solid var(--text);
-  background: var(--surface);
-  font-size: 1.1rem;
-  font-weight: 700;
+  border: none;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-size: 1.15rem;
+  font-weight: 800;
 }
-.big:active { background: var(--surface-2); }
-.big.secondary { border-color: var(--muted); }
+.big:active { filter: brightness(0.85); }
+
+/* Settings and the station list: thick outlines rather than more bright fills,
+   to keep the screen from glaring. */
+.big.secondary,
+.station {
+  background: var(--card-bg);
+  color: var(--card-text);
+  border: var(--border) solid var(--card-border);
+}
 
 /* ---------- Station list ---------- */
 
-h2 { font-size: 1.4rem; margin: 2.2rem 0 0.8rem; }
+h2 { font-size: 1.4rem; font-weight: 800; margin: 2.2rem 0 0.8rem; }
 
 #station-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.8rem;
+  gap: 1rem;
 }
 
 .station {
@@ -164,25 +190,25 @@ h2 { font-size: 1.4rem; margin: 2.2rem 0 0.8rem; }
   text-align: left;
   padding: 1rem 1.1rem;
   border-radius: var(--radius);
-  border: 3px solid transparent;
-  background: var(--surface);
   display: grid;
   gap: 0.2rem;
 }
-.station:active { background: var(--surface-2); }
 .station-name { font-size: 1.3rem; font-weight: 800; }
-.station-tagline { font-size: 1rem; color: var(--muted); }
-.station[aria-current="true"] { border-color: var(--current); }
+.station-tagline { font-size: 1rem; font-weight: 600; }
+.station[aria-current="true"] {
+  background: var(--current-bg);
+  color: var(--current-text);
+  border-color: var(--current-bg);
+}
 .station[aria-current="true"] .station-name::after {
   content: "  ● On now";
-  color: var(--current);
   font-size: 0.9rem;
   white-space: nowrap;
 }
 
 /* ---------- Footer ---------- */
 
-.about { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
+.about { margin-top: 2.5rem; font-size: 0.85rem; font-weight: 500; }
 .about a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {

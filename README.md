@@ -35,7 +35,8 @@ To add, remove or reorder stations, edit [`web/stations.js`](web/stations.js).
 - One giant **Play / Pause** button, plus **Previous / Next station**.
 - **Skip this piece** on the recording stations.
 - Tap any station in the list to switch to it straight away.
-- **Text size**: Large, Larger or Largest. **Colors**: Dark or Light. Both are remembered.
+- **Colors**: Yellow on black (default, low glare for glaucoma) or Black on cream.
+- **Text size**: Large, Larger (default) or Largest. Both settings are remembered.
 - Volume is left to the device: the phone's side buttons, or the computer's volume keys.
 - Lock-screen and headphone controls. Next/previous on the lock screen change station.
 - Reconnects on its own if a stream drops, and tries a backup address when it has one.
