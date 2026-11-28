@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -27,5 +28,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: web
+      # GitHub sometimes takes a little while to list a fresh upload, and the
+      # deploy step fails if it looks too early. Wait until it's visible.
+      - name: Wait for the upload to be visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 36); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+                  --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            if [ "$n" -ge 1 ]; then echo "Upload visible after $((i * 5))s"; sleep 10; exit 0; fi
+            sleep 5
+          done
+          echo "Upload never became visible"; exit 1
       - id: deployment
         uses: actions/deploy-pages@v5
