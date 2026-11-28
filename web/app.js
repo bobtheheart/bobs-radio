@@ -45,12 +45,9 @@ const els = {
   prev: $("prev"),
   next: $("next"),
   skip: $("skip"),
-  quieter: $("quieter"),
-  louder: $("louder"),
   list: $("station-list"),
   textSize: $("text-size"),
   theme: $("theme"),
-  sleep: $("sleep"),
 };
 
 // ---------- Player state ----------
@@ -119,7 +116,6 @@ function start() {
   wantPlaying = true;
   loadedUrl = currentUrl();
   audio.src = loadedUrl;
-  if (savedVolume !== null) audio.volume = savedVolume;
   setStatus("Tuning in…");
   render();
   audio.play().catch((err) => {
@@ -250,26 +246,9 @@ window.addEventListener("online", () => {
   if (wantPlaying) start();
 });
 
-// ---------- Volume (only where the device allows it; iPhones use the side buttons) ----------
+// Volume is left to the device itself (side buttons, keyboard keys, etc.).
 
-const volumeSupported = (() => {
-  const probe = new Audio();
-  probe.volume = 0.5;
-  return Math.abs(probe.volume - 0.5) < 0.01;
-})();
-
-let savedVolume = volumeSupported ? Number(store.get("volume", "0.8")) : null;
-
-function changeVolume(delta) {
-  savedVolume = Math.min(1, Math.max(0.05, Math.round((savedVolume + delta) * 20) / 20));
-  audio.volume = savedVolume;
-  store.set("volume", savedVolume);
-  setStatus(`Volume ${Math.round(savedVolume * 100)}%`);
-  clearTimeout(changeVolume.t);
-  changeVolume.t = setTimeout(() => setStatus(wantPlaying ? "Playing" : "Paused"), 1500);
-}
-
-// ---------- Settings: text size, colors, sleep timer ----------
+// ---------- Settings: text size, colors ----------
 
 const SIZES = [
   ["large", "Large"],
@@ -289,39 +268,6 @@ function applyTheme() {
   document.documentElement.dataset.theme = theme;
   els.theme.textContent = `Colors: ${theme === "dark" ? "Dark" : "Light"}`;
   document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b1020" : "#fffdf6";
-}
-
-const SLEEP_CHOICES = [0, 15, 30, 60, 90];
-let sleepChoice = 0;
-let sleepEndsAt = 0;
-let sleepTick = null;
-
-function updateSleepLabel() {
-  if (!sleepEndsAt) {
-    els.sleep.textContent = "Sleep timer: Off";
-    return;
-  }
-  const mins = Math.max(1, Math.ceil((sleepEndsAt - Date.now()) / 60000));
-  els.sleep.textContent = `Sleep timer: ${mins} min left`;
-}
-
-function cycleSleep() {
-  sleepChoice = (sleepChoice + 1) % SLEEP_CHOICES.length;
-  const minutes = SLEEP_CHOICES[sleepChoice];
-  clearInterval(sleepTick);
-  sleepEndsAt = minutes ? Date.now() + minutes * 60000 : 0;
-  if (minutes) {
-    sleepTick = setInterval(() => {
-      if (Date.now() >= sleepEndsAt) {
-        clearInterval(sleepTick);
-        sleepEndsAt = 0;
-        sleepChoice = 0;
-        if (wantPlaying) stop("Sleep timer finished. Good night!");
-      }
-      updateSleepLabel();
-    }, 10000);
-  }
-  updateSleepLabel();
 }
 
 // ---------- Drawing the screen ----------
@@ -362,7 +308,6 @@ function render() {
   els.play.setAttribute("aria-label", wantPlaying ? `Pause ${st.name}` : `Play ${st.name}`);
 
   els.skip.hidden = st.kind !== "playlist";
-  els.quieter.hidden = els.louder.hidden = !volumeSupported;
 
   els.list.querySelectorAll(".station").forEach((b, i) => {
     b.setAttribute("aria-current", i === stationIndex ? "true" : "false");
@@ -415,8 +360,6 @@ els.play.addEventListener("click", togglePlay);
 els.prev.addEventListener("click", () => selectStation(stationIndex - 1));
 els.next.addEventListener("click", () => selectStation(stationIndex + 1));
 els.skip.addEventListener("click", skipPiece);
-els.quieter.addEventListener("click", () => changeVolume(-0.1));
-els.louder.addEventListener("click", () => changeVolume(0.1));
 els.textSize.addEventListener("click", () => {
   sizeIndex = (sizeIndex + 1) % SIZES.length;
   store.set("size", SIZES[sizeIndex][0]);
@@ -427,7 +370,6 @@ els.theme.addEventListener("click", () => {
   store.set("theme", theme);
   applyTheme();
 });
-els.sleep.addEventListener("click", cycleSleep);
 
 // Keyboard: Space = play/pause, arrows = change station (handy on a computer).
 document.addEventListener("keydown", (e) => {

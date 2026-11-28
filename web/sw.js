@@ -1,7 +1,7 @@
 // Caches the app itself so it opens instantly, even on a poor connection.
 // Music is never cached — it always streams fresh.
 // Bump VERSION whenever you change any file listed in SHELL.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `bobsradio-${VERSION}`;
 const SHELL = [
   "./",

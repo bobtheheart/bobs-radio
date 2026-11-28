@@ -36,11 +36,9 @@ To add, remove or reorder stations, edit [`web/stations.js`](web/stations.js).
 - **Skip this piece** on the recording stations.
 - Tap any station in the list to switch to it straight away.
 - **Text size**: Large, Larger or Largest. **Colors**: Dark or Light. Both are remembered.
-- **Sleep timer**: off, 15, 30, 60 or 90 minutes.
+- Volume is left to the device: the phone's side buttons, or the computer's volume keys.
 - Lock-screen and headphone controls. Next/previous on the lock screen change station.
 - Reconnects on its own if a stream drops, and tries a backup address when it has one.
-- **Quieter / Louder** buttons on computers. iPhones use the side volume buttons, because
-  iOS doesn't let websites change the volume.
 - Keyboard: Space plays or pauses, ← → change station.
 
 ## Installing on an iPhone or iPad
