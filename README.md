@@ -1,0 +1,98 @@
+# Bob's Radio
+
+A calm, ad-free classical radio for someone with low vision. It has big buttons, big
+high-contrast text and nothing else on screen.
+
+It's a website that installs to the phone's home screen like an app (a "PWA"). It opens
+full-screen, has its own icon, and shows play/pause on the lock screen. There's no App
+Store and no developer fee. A native iOS app can come later (see [Roadmap](#roadmap)).
+
+## Where the music comes from
+
+The app itself never adds ads. The stations were chosen because they play little or no
+advertising:
+
+| Station | Source | Ads? |
+| --- | --- | --- |
+| **Calm Orchestra** | Gentle symphonic pieces from [Musopen](https://musopen.org/), hosted on the [Internet Archive](https://archive.org/details/MusopenCollectionAsFlac). Public domain. Shuffled by the app. | Never |
+| **Quiet Strings & Piano** | Slow string-quartet and piano movements from the same Musopen collection. | Never |
+| **Relax Radio** | [YourClassical Relax](https://www.yourclassical.org/), a public radio stream | None / rare station breaks |
+| **Swiss Classic** | [Radio Swiss Classic](https://www.radioswissclassic.ch/), Swiss public radio | None, very little talk |
+| **The Classical Station** | [WCPE](https://theclassicalstation.org/), listener-supported | Commercial-free (has hosts) |
+| **Venice Classic** | [Venice Classic Radio](https://www.veniceclassicradio.eu/), Italy | None |
+| **Chamber Music** | [YourClassical Chamber Music](https://www.yourclassical.org/), public radio | None / rare station breaks |
+
+Live stations can change their policies or addresses over time. Check them with:
+
+```bash
+python3 scripts/check_streams.py
+```
+
+To add, remove or reorder stations, edit [`web/stations.js`](web/stations.js).
+
+## Features
+
+- One giant **Play / Pause** button, plus **Previous / Next station**.
+- **Skip this piece** on the recording stations.
+- Tap any station in the list to switch to it straight away.
+- **Text size**: Large, Larger or Largest. **Colors**: Dark or Light. Both are remembered.
+- **Sleep timer**: off, 15, 30, 60 or 90 minutes.
+- Lock-screen and headphone controls. Next/previous on the lock screen change station.
+- Reconnects on its own if a stream drops, and tries a backup address when it has one.
+- **Quieter / Louder** buttons on computers. iPhones use the side volume buttons, because
+  iOS doesn't let websites change the volume.
+- Keyboard: Space plays or pauses, ← → change station.
+
+## Installing on an iPhone or iPad
+
+1. Open the site's address in **Safari**.
+2. Tap the **Share** button, then **Add to Home Screen**, then **Add**.
+3. Open **Bob's Radio** from the home screen. Tip: drag it to the dock so it's easy to find.
+
+## Running it locally
+
+There's no build step. It's plain HTML, CSS and JavaScript.
+
+```bash
+python3 -m http.server 8080 --directory web
+```
+
+Then open <http://localhost:8080>.
+
+## Hosting
+
+The site is just the files in `web/`. Any static host works.
+
+- **GitHub Pages**: free for public repositories. For a private repository it needs a
+  paid GitHub plan.
+- **Netlify** or **Cloudflare Pages**: free and work with private repositories. Connect
+  the repo and set the publish directory to `web`.
+
+The site must be served over **https** for the home-screen install and offline shell to
+work.
+
+## Project layout
+
+```
+web/                  the app (deploy this folder)
+  index.html
+  styles.css
+  app.js              player logic
+  stations.js         station list
+  sw.js               service worker (makes the app open fast; never caches music)
+  manifest.webmanifest
+  icons/
+scripts/
+  check_streams.py    checks every station link
+  make_icons.py       regenerates the app icons
+```
+
+When you change any file in `web/`, bump `VERSION` in `web/sw.js` so installed copies
+pick up the update.
+
+## Roadmap
+
+- [ ] Show "now playing" titles for the live stations.
+- [ ] More public-domain recordings.
+- [ ] Native iOS app (SwiftUI) for Siri ("Hey Siri, play Bob's Radio"), CarPlay and
+      steadier background playback. It would reuse the same station list.

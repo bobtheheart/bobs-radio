@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bob's Radio</title>
+  <meta name="description" content="Calm, ad-free classical radio with big, easy buttons.">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bob's Radio">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="now">
+      <p class="label" id="status" role="status" aria-live="polite">Press Play to start</p>
+      <h1 id="station-name">Bob's Radio</h1>
+      <p class="piece" id="piece"></p>
+      <p class="tagline" id="tagline"></p>
+    </header>
+
+    <section class="controls" aria-label="Player controls">
+      <button class="play" id="play" type="button" aria-label="Play">
+        <svg class="icon icon-play" viewBox="0 0 100 100" aria-hidden="true"><path d="M34 22 L80 50 L34 78 Z"/></svg>
+        <svg class="icon icon-pause" viewBox="0 0 100 100" aria-hidden="true"><rect x="28" y="22" width="15" height="56" rx="3"/><rect x="57" y="22" width="15" height="56" rx="3"/></svg>
+        <span class="play-text" id="play-text">Play</span>
+      </button>
+
+      <div class="row">
+        <button class="big" id="prev" type="button">
+          <span aria-hidden="true">◀</span> Previous station
+        </button>
+        <button class="big" id="next" type="button">
+          Next station <span aria-hidden="true">▶</span>
+        </button>
+      </div>
+
+      <div class="row" id="extra-row">
+        <button class="big secondary" id="skip" type="button" hidden>
+          Skip this piece <span aria-hidden="true">⏭</span>
+        </button>
+        <button class="big secondary" id="quieter" type="button" hidden>
+          <span aria-hidden="true">−</span> Quieter
+        </button>
+        <button class="big secondary" id="louder" type="button" hidden>
+          <span aria-hidden="true">+</span> Louder
+        </button>
+      </div>
+    </section>
+
+    <section class="stations" aria-labelledby="stations-title">
+      <h2 id="stations-title">All stations</h2>
+      <ul id="station-list"></ul>
+    </section>
+
+    <section class="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <div class="row">
+        <button class="big secondary" id="text-size" type="button">Text size: Large</button>
+        <button class="big secondary" id="theme" type="button">Colors: Dark</button>
+        <button class="big secondary" id="sleep" type="button">Sleep timer: Off</button>
+      </div>
+    </section>
+
+    <footer class="about">
+      <p>No ads are added by this app. The "Calm Orchestra" and "Quiet Strings &amp; Piano"
+        stations play free public-domain recordings from
+        <a href="https://musopen.org/">Musopen</a> via the
+        <a href="https://archive.org/details/MusopenCollectionAsFlac">Internet Archive</a>.
+        The other stations are listener-supported or public radio.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
