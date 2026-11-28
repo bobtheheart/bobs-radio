@@ -136,7 +136,7 @@ button:focus-visible {
 }
 .play:active { transform: scale(0.96); }
 
-.icon { width: 45%; height: auto; fill: currentColor; }
+.icon { width: 52%; height: auto; fill: currentColor; }
 .icon-pause { display: none; }
 .play.is-playing .icon-play { display: none; }
 .play.is-playing .icon-pause { display: block; }
