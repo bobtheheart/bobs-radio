@@ -61,15 +61,14 @@ Then open <http://localhost:8080>.
 
 ## Hosting
 
-The site is just the files in `web/`. Any static host works.
+**Live site: <https://bobtheheart.github.io/bobs-radio/>**
 
-- **GitHub Pages**: free for public repositories. For a private repository it needs a
-  paid GitHub plan.
-- **Netlify** or **Cloudflare Pages**: free and work with private repositories. Connect
-  the repo and set the publish directory to `web`.
+Every push to `main` publishes the `web/` folder to GitHub Pages automatically
+(see [`.github/workflows/pages.yml`](.github/workflows/pages.yml)). The update shows up
+about a minute later.
 
-The site must be served over **https** for the home-screen install and offline shell to
-work.
+The site is plain static files, so any other host (Netlify, Cloudflare Pages) would work
+too. It must be served over **https** for the home-screen install to work.
 
 ## Project layout
 
