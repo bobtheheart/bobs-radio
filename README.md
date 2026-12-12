@@ -14,8 +14,14 @@ advertising:
 
 | Station | Source | Ads? |
 | --- | --- | --- |
-| **Calm Orchestra** | Gentle symphonic pieces from [Musopen](https://musopen.org/), hosted on the [Internet Archive](https://archive.org/details/MusopenCollectionAsFlac). Public domain. Shuffled by the app. | Never |
-| **Quiet Strings & Piano** | Slow string-quartet and piano movements from the same Musopen collection. | Never |
+| **Calm Orchestra** | 47 slow movements and gentle orchestral pieces (about 5½ hours): Brahms, Beethoven, Mozart, Dvořák, Tchaikovsky, Vivaldi and more. Shuffled by the app. | Never |
+| **Quiet Strings & Piano** | 57 gentle piano and string-quartet pieces (about 5 hours): Chopin nocturnes, Schubert, Schumann, Bach, Beethoven and more. Shuffled by the app. | Never |
+
+Every playlist recording is public domain or CC0. They come from
+[Musopen](https://musopen.org/), via the Internet Archive
+([main collection](https://archive.org/details/MusopenCollectionAsFlac),
+[complete Chopin](https://archive.org/details/musopen-chopin)) and
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Musopen).
 | **Relax Radio** | [YourClassical Relax](https://www.yourclassical.org/), a public radio stream | None / rare station breaks |
 | **Swiss Classic** | [Radio Swiss Classic](https://www.radioswissclassic.ch/), Swiss public radio | None, very little talk |
 | **The Classical Station** | [WCPE](https://theclassicalstation.org/), listener-supported | Commercial-free (has hosts) |
