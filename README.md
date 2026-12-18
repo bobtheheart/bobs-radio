@@ -16,17 +16,47 @@ advertising:
 | --- | --- | --- |
 | **Calm Orchestra** | 47 slow movements and gentle orchestral pieces (about 5½ hours): Brahms, Beethoven, Mozart, Dvořák, Tchaikovsky, Vivaldi and more. Shuffled by the app. | Never |
 | **Quiet Strings & Piano** | 57 gentle piano and string-quartet pieces (about 5 hours): Chopin nocturnes, Schubert, Schumann, Bach, Beethoven and more. Shuffled by the app. | Never |
-
-Every playlist recording is public domain or CC0. They come from
-[Musopen](https://musopen.org/), via the Internet Archive
-([main collection](https://archive.org/details/MusopenCollectionAsFlac),
-[complete Chopin](https://archive.org/details/musopen-chopin)) and
-[Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Musopen).
+| **Opera Favorites** | 61 famous arias, choruses, intermezzi and overtures (about 5 hours): Mozart, Verdi, Puccini, Bizet, Rossini, Donizetti, Wagner and more. Shuffled by the app. | Never |
+| **Opera Live** | [WQXR Operavore](https://www.wqxr.org/), New York public radio's 24-hour opera stream | None / rare station breaks |
+| **Spanish Classics** | 33 pieces by Spanish composers (about 2¼ hours): Albéniz, Granados, Tárrega, Falla, Sarasate, Soler, Sor and Boccherini, plus Spanish-inspired Chabrier and Debussy. Shuffled by the app. | Never |
 | **Relax Radio** | [YourClassical Relax](https://www.yourclassical.org/), a public radio stream | None / rare station breaks |
 | **Swiss Classic** | [Radio Swiss Classic](https://www.radioswissclassic.ch/), Swiss public radio | None, very little talk |
 | **The Classical Station** | [WCPE](https://theclassicalstation.org/), listener-supported | Commercial-free (has hosts) |
 | **Venice Classic** | [Venice Classic Radio](https://www.veniceclassicradio.eu/), Italy | None |
 | **Chamber Music** | [YourClassical Chamber Music](https://www.yourclassical.org/), public radio | None / rare station breaks |
+
+### Where the playlist recordings come from
+
+- **Calm Orchestra** and **Quiet Strings & Piano**: [Musopen](https://musopen.org/) recordings, public
+  domain or CC0, via the Internet Archive
+  ([main collection](https://archive.org/details/MusopenCollectionAsFlac),
+  [complete Chopin](https://archive.org/details/musopen-chopin)) and
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Musopen).
+- **Opera Favorites**: public-domain recordings on Wikimedia Commons: Musopen, the
+  U.S. Marine Band, 1950s LP transfers (Fricsay's *Figaro* and *Magic Flute*, Krips's
+  *Don Giovanni*) and 78 rpm transfers from the
+  [Swiss Foundation Public Domain](https://commons.wikimedia.org/wiki/Category:Swiss_Foundation_Public_Domain).
+  The 78s (Gigli, Schipa, Caruso, Ponselle and others) are mono and slightly crackly.
+- **Spanish Classics**: public-domain and CC0 recordings on Wikimedia Commons, four
+  early acoustic recordings (1912–1923) on the Internet Archive, and the Creative Commons
+  recordings credited below.
+
+#### Credits for Creative Commons recordings
+
+These recordings may be shared with credit. Each is streamed unchanged from Wikimedia Commons.
+
+| Piece | Performer / author | Licence |
+| --- | --- | --- |
+| Massenet: *Thaïs*, Méditation | Bomsori Kim, violin; Premiere Performances of Hong Kong | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| Albéniz: Asturias (Leyenda) | David Hernando Vitores, guitar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Albéniz: Tango, Op. 165 No. 2 | Wasei Duo (David Hernando Vitores, Kayoko Morimoto) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Albéniz: *Iberia*, El Albaicín | ESMUC (Escola Superior de Música de Catalunya) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Albéniz: Zortziko | Flopinot2012 (Wikimedia Commons) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Tárrega: Recuerdos de la Alhambra | Carlo Alberto Boni | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Sarasate: Romanza andaluza | Carrie Rehkopf, violin | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Falla: *La vida breve*, Spanish Dance | Carrie Rehkopf, violin | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Falla: *Suite populaire espagnole*, El paño moruno and Nana | John Michel, cello | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Sor: Studies Op. 35 No. 17 and Op. 11 No. 2 | Jujutacular (Wikimedia Commons) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 
 Live stations can change their policies or addresses over time. Check them with:
 
